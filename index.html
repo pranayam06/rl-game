@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrot & Stick</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <header>
+    <h1><span class="carrot">Carrot</span> &amp; <span class="stick">Stick</span></h1>
+    <button id="train" class="primary">Start training</button>
+    <button id="reset">Forget everything</button>
+    <dl id="stats">
+      <div><dt>Reaches goal</dt><dd id="s-goal">–</dd></div>
+      <div><dt>Avg. try</dt><dd id="s-time">–</dd></div>
+      <div><dt>Practice steps</dt><dd id="s-steps">0</dd></div>
+    </dl>
+    <div class="spacer"></div>
+    <button id="export">Export</button>
+    <button id="import">Import</button>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </header>
+
+  <main>
+    <aside id="left">
+      <section>
+        <h2>Levels</h2>
+        <ul id="levels"></ul>
+        <div class="row">
+          <button id="new-level">New level</button>
+          <select id="new-size" aria-label="New level size"></select>
+        </div>
+        <label class="check"><input type="checkbox" id="multi"> Train on several at once</label>
+      </section>
+      <section>
+        <h2>Paint</h2>
+        <div id="tools"></div>
+        <p class="hint">Drag to paint. Right-click erases. ⌘Z or Ctrl+Z undoes.</p>
+      </section>
+    </aside>
+
+    <section id="stage">
+      <div class="bar">
+        <div class="seg" id="modes" role="group" aria-label="Mode">
+          <button data-mode="build">Build</button><button data-mode="watch">Watch</button><button data-mode="drive">Drive</button>
+        </div>
+        <input id="level-name" aria-label="Level name" maxlength="60">
+        <label class="check"><input type="checkbox" id="lock"> Coins unlock goal</label>
+        <div class="spacer"></div>
+        <button id="copy-level">Duplicate</button>
+        <button id="delete-level" title="Delete this level">Delete</button>
+      </div>
+      <p id="problem" role="alert" hidden></p>
+      <div id="board"><canvas id="canvas" aria-label="Level"></canvas></div>
+      <div class="bar" id="watch-bar">
+        <span class="thumbs">
+          <button id="good" title="Shortcut: G">👍 More of that</button>
+          <button id="bad" title="Shortcut: B">👎 Less of that</button>
+        </span>
+        <label>Speed <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <label class="check" title="Always takes its favorite action, instead of sampling like it does in training"><input type="checkbox" id="greedy"> Best guess only</label>
+        <label class="check" title="Blue shows where recent practice was spent. Crosses mark deaths."><input type="checkbox" id="heat"> Show where it goes</label>
+      </div>
+      <p class="hint" id="drive-hint" hidden>Use the arrow keys or WASD. Your score uses the same rewards the agent gets.</p>
+      <div id="tally" aria-live="off"></div>
+      <div id="lower">
+        <div>
+          <div id="chart"></div>
+          <details id="table"><summary>Show as a table</summary><table><thead><tr><th>Steps</th><th>Reach goal</th><th>Score</th></tr></thead><tbody></tbody></table></details>
+        </div>
+        <div id="noticing"><h2>What it’s doing</h2><div id="insights"></div></div>
+      </div>
+    </section>
+
+    <aside id="right">
+      <div class="seg tabs" id="tabs" role="group" aria-label="Settings">
+        <button data-tab="rewards">Rewards</button><button data-tab="rules">Rules</button><button data-tab="thumbs">Thumbs</button><button data-tab="brain">Brain</button>
+      </div>
+      <div id="panel"></div>
+    </aside>
+  </main>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

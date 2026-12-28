@@ -1,0 +1,13 @@
+{
+  "name": "carrot-and-stick",
+  "version": "1.0.0",
+  "description": "Build levels, shape rewards, and watch a PPO agent learn to navigate them.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/unit.test.js",
+    "test:train": "node test/train.js"
+  },
+  "engines": { "node": ">=18" }
+}
